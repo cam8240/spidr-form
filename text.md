@@ -1,31 +1,31 @@
-Implement a universal file preview system similar to ChatGPT.
+### 1. Design system (`DESIGN.md`)
 
-Currently, clicking an uploaded file displays its extracted raw
-text. Update this to display a formatted visual preview by default,
-while retaining raw text as an optional toggle.
+```text
+Audit the entire frontend and create a DESIGN.md file in the project root that establishes a consistent design system based on the existing application.
 
-Support:
-- PDF: PDF.js
-- Word and PowerPoint: server-side LibreOffice conversion to PDF
-- Excel and CSV: interactive spreadsheet grid with sheet tabs,
-  formatting, resizing and scrolling
-- Images: zoomable image viewer
-- Markdown: rendered markdown
-- Code: syntax-highlighted viewer
-- Unsupported formats: existing raw text fallback
+Document colors, typography, spacing, sizing, layouts, borders, shadows, icons, animations, responsive behavior, light/dark mode, component styling, interaction states, and accessibility.
 
-Open previews in a resizable right-side panel that allows continued
-chatting. Include fullscreen, zoom, search, page navigation where
-applicable, download original, and close controls.
+Identify inconsistencies and establish preferred patterns using the best existing implementations. Include reusable components, design tokens, reference files, and design practices to avoid.
 
-Preserve original files and existing LLM text extraction.
-Lazy-load viewers, cache generated previews, and handle large files
-efficiently. Keep processing local, isolate document conversion,
-and enforce existing file access permissions.
+Prioritize a clean, modern, minimal, professional interface with consistent visual hierarchy and efficient use of space.
 
-Apply this consistently to uploaded files, project files, and
-AI-generated files. Reuse existing components and follow the
-established design system.
+Update AGENTS.md to require reading and following DESIGN.md before making frontend changes and maintaining it when design standards change.
 
-Inspect the current implementation first, then implement and test
-the complete feature end to end.
+Do not modify the frontend yet. Report existing inconsistencies and recommended improvements.
+```
+
+### 2. Compact sources dropdown
+
+```text
+Replace the existing large sources section beneath LLM responses with a compact Sources dropdown button positioned alongside the existing response action buttons (copy, regenerate, etc.), similar to ChatGPT.
+
+- Display a small stacked favicon group and "Sources" label.
+- Only display when sources exist.
+- Clicking opens a compact floating popover listing sources with favicons, titles, and domains.
+- Support scrolling for numerous sources, opening links in new tabs, and closing via outside click or Escape.
+- Deduplicate sources while preserving citation references.
+- Preserve inline citations and existing source functionality.
+- Ensure the popover stays within the viewport and does not shift surrounding content.
+
+Follow DESIGN.md, reuse existing components, and ensure consistent styling across themes and screen sizes. Implement and test end to end.
+```
